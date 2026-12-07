@@ -22,7 +22,8 @@ spec:
           type: RuntimeDefault
       containers:
         - name: langfuse-worker
-          image: langfuse/langfuse-worker:4.86.0
+          # Langfuse worker 4.94.0 (2026-12-04), pinned by digest; keep in step with the web image.
+          image: langfuse/langfuse-worker:4.94.0@sha256:32b94b87c99ad51375e5dddf15c57f572e3d8a59aa602c63e68158c014caad8d
           ports:
             - containerPort: 3030
           env:

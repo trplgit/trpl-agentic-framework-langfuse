@@ -22,7 +22,9 @@ spec:
           type: RuntimeDefault
       containers:
         - name: langfuse-web
-          image: langfuse/langfuse:4.86.0
+          # Langfuse 4.94.0 (2026-12-04), pinned by its multi-arch digest so a restart can never
+          # pull a different image under the same tag. Upgrade web and worker together.
+          image: langfuse/langfuse:4.94.0@sha256:6a08d0f90e11e05149197117602735d9aaa98c30eeeb445bc1844538f499aa67
           ports:
             - containerPort: 3000
           env:
