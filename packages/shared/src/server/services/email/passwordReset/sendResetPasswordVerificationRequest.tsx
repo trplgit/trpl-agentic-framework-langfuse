@@ -78,7 +78,9 @@ export async function sendResetPasswordVerificationRequest(
     text: `Use the following code to reset your Langfuse password: ${token}\n\nThis code will expire in 3 minutes. If you did not request a reset, you can ignore this email.`,
     html: htmlTemplate,
   });
-  const failed = result.rejected.concat(result.pending).filter(Boolean);
+  const failed = [...(result.rejected ?? []), ...(result.pending ?? [])].filter(
+    Boolean,
+  );
   if (failed.length) {
     throw new Error(`Email(s) (${failed.join(", ")}) could not be sent`);
   }

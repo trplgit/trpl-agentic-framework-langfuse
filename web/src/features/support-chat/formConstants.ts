@@ -1,5 +1,5 @@
 // formModels.ts
-import { z } from "zod";
+import { z } from "zod/v4";
 
 /** ── Message Type ────────────────────────────────────────────────────────── */
 export const MessageTypeSchema = z.enum(["Question", "Feedback", "Bug"]);

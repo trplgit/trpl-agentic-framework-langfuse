@@ -4,7 +4,7 @@ import {
   authenticatedProcedure,
 } from "@/src/server/api/trpc";
 import { TRPCError } from "@trpc/server";
-import { z } from "zod";
+import { z } from "zod/v4";
 import { env } from "@/src/env.mjs";
 import { VERSION } from "@/src/constants";
 import { nanoid } from "nanoid";
@@ -43,7 +43,7 @@ const CreateSupportThreadInput = z.object({
   url: z.string().url().optional(),
   organizationId: z.string().optional(),
   projectId: z.string().optional(),
-  browserMetadata: z.record(z.any()).optional(),
+  browserMetadata: z.record(z.string(), z.any()).optional(),
   integrationType: z.string().optional(),
   /** IDs of attachments already uploaded via prepareAttachmentUploads */
   attachmentIds: z.array(z.string()).optional(),

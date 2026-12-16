@@ -48,14 +48,12 @@ const prepareProjectsAndApiKeys = async (
       where: { id: apiKeyId },
     });
     if (!apiKeyExists) {
-      const sk = await hashSecretKey(
-        `sk-${Math.random().toString(36).substr(2, 9)}`,
-      );
+      const sk = await hashSecretKey(`sk-${randomUUID()}`);
       await prisma.apiKey.create({
         data: {
           id: apiKeyId,
           note: `API Key for ${projectId}`,
-          publicKey: `pk-${Math.random().toString(36).substr(2, 9)}`,
+          publicKey: `pk-${randomUUID()}`,
           hashedSecretKey: sk,
           displaySecretKey: getDisplaySecretKey(sk),
           scope: "PROJECT",

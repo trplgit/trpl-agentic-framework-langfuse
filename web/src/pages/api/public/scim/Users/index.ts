@@ -5,7 +5,7 @@ import { logger, redis } from "@langfuse/shared/src/server";
 
 import { type NextApiRequest, type NextApiResponse } from "next";
 import { hashPassword } from "@/src/features/auth-credentials/lib/credentialsServerUtils";
-import { z } from "zod";
+import { z } from "zod/v4";
 import { type Role } from "@langfuse/shared";
 
 export default async function handler(
