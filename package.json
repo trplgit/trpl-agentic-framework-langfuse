@@ -34,12 +34,12 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@release-it/bumper": "^7.0.5",
+    "@release-it/bumper": "^7.0.6",
     "braces": "3.0.3",
     "dotenv-cli": "^7.4.4",
     "husky": "^9.1.7",
     "prettier": "^3.6.2",
-    "release-it": "^19.0.4",
+    "release-it": "^19.2.4",
     "turbo": "^2.5.8"
   },
   "release-it": {
@@ -88,14 +88,68 @@
   "packageManager": "pnpm@9.5.0",
   "pnpm": {
     "overrides": {
-      "nanoid": "^3.3.8",
+      "nanoid": "^3.3.18",
       "katex": "^0.16.21",
-      "tar-fs": "^2.1.2",
-      "rollup@^4.0.0": "^4.22.4",
-      "@types/node-fetch": "^2.6.13"
+      "tar-fs": "^2.1.4",
+      "rollup@^4.0.0": "^4.59.0",
+      "@types/node-fetch": "^2.6.13",
+      "@grpc/grpc-js": "^1.13.6",
+      "@opentelemetry/propagator-jaeger": "^2.9.0",
+      "axios": "^1.16.0",
+      "basic-ftp": "^6.2.1",
+      "body-parser@^2": "^2.4.0",
+      "brace-expansion@^1": "^1.1.20",
+      "brace-expansion@^2": "^2.1.6",
+      "browserslist": "^4.28.7",
+      "cross-spawn@^7": "^7.1.1",
+      "defu": "^6.1.5",
+      "fast-uri": "^3.1.7",
+      "fast-xml-parser@^4": "^4.5.5",
+      "flatted": "^3.4.2",
+      "form-data@^2": "^2.5.6",
+      "form-data@^4": "^4.0.6",
+      "glob@^10": "^10.5.0",
+      "ip-address@^10": "^10.3.1",
+      "js-yaml@^3": "^3.15.2",
+      "js-yaml@^4": "^4.3.2",
+      "jws@^3": "^3.2.3",
+      "jws@^4": "^4.0.1",
+      "langsmith": "^0.6.0",
+      "lodash": "^4.18.0",
+      "lodash-es": "^4.18.0",
+      "minimatch@^3": "^3.1.4",
+      "minimatch@^5": "^5.1.8",
+      "minimatch@^8": "^8.0.6",
+      "minimatch@^9": "^9.0.7",
+      "path-to-regexp@~0.1": "~0.1.13",
+      "path-to-regexp@^8": "^8.4.0",
+      "picomatch@^2": "^2.3.2",
+      "picomatch@^4": "^4.0.4",
+      "postcss@^8": "^8.5.18",
+      "preact@^10": "^10.27.3",
+      "protobufjs@^7": "^7.6.1",
+      "proxy-addr": "^2.0.8",
+      "serialize-javascript": "^7.0.3",
+      "sharp": "^0.35.5",
+      "shell-quote": "^1.9.0",
+      "source-map-js": "^1.2.2",
+      "tmp": "^0.2.6",
+      "undici@^6": "^6.29.1",
+      "undici@^7": "^7.30.1",
+      "ws@^7": "^7.5.14",
+      "ws@^8": "^8.23.0",
+      "zod": "^4.6.6",
+      "vite": "^7.3.7",
+      "zod-to-json-schema": "^3.25.2",
+      "openai@^5": "^6.49.0"
     },
     "patchedDependencies": {
-      "next-auth@4.24.11": "patches/next-auth@4.24.11.patch"
+      "next-auth@4.24.15": "patches/next-auth@4.24.15.patch"
+    },
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "next-auth>nodemailer": "10"
+      }
     }
   }
 }
