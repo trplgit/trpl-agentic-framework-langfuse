@@ -1,5 +1,6 @@
 # langfuse-ingress.yaml
-# Scope: langfuse.teamleaseregtech.com only (namespace: production)
+# Scope: private (internal) ingress only, namespace: production. VPN/VNet access only.
+# NEXTAUTH_URL in Secret langfuse-env must match the host below.
 # Apply: kubectl apply -f langfuse-ingress.yaml
 #
 # Stage 1 (now):  Content-Security-Policy-Report-Only  -> browser reports, nothing enforced
@@ -12,7 +13,7 @@ metadata:
   name: langfuse-headers
   namespace: production
 data:
-  Content-Security-Policy-Report-Only: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' wss://langfuse.teamleaseregtech.com https://*.blob.core.windows.net; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;"
+  Content-Security-Policy-Report-Only: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' wss://langfuse.internal.teamleaseregtech.com https://*.blob.core.windows.net; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;"
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -21,10 +22,15 @@ metadata:
   namespace: production
   annotations:
     nginx.ingress.kubernetes.io/custom-headers: production/langfuse-headers
+    cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
-  ingressClassName: nginx
+  ingressClassName: nginx-internal
+  tls:
+    - hosts:
+        - langfuse.internal.teamleaseregtech.com
+      secretName: langfuse-tls
   rules:
-    - host: langfuse.teamleaseregtech.com
+    - host: langfuse.internal.teamleaseregtech.com
       http:
         paths:
           - path: /api/health
