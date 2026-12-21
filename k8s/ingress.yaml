@@ -3,9 +3,15 @@
 # NEXTAUTH_URL in Secret langfuse-env must match the host below.
 # Apply: kubectl apply -f langfuse-ingress.yaml
 #
-# Stage 1 (now):  Content-Security-Policy-Report-Only  -> browser reports, nothing enforced
+# Security headers (ConfigMap langfuse-headers below) are NOT attached to the Ingress right now:
+# the internal ingress controller rejects custom response headers unless they are listed in its
+# ConfigMap key global-allowed-response-headers, and a rejected annotation makes the host return 503.
+# To turn them back on: add "Content-Security-Policy-Report-Only,Content-Security-Policy" to that key
+# on the internal controller, then add this annotation to the Ingress below:
+#   nginx.ingress.kubernetes.io/custom-headers: production/langfuse-headers
+#
+# Stage 1:  Content-Security-Policy-Report-Only  -> browser reports, nothing enforced
 # Stage 2 (after console check): rename the key below to Content-Security-Policy and re-apply
-# Revert: remove the custom-headers annotation from the Ingress and re-apply
 
 apiVersion: v1
 kind: ConfigMap
@@ -21,7 +27,6 @@ metadata:
   name: langfuse
   namespace: production
   annotations:
-    nginx.ingress.kubernetes.io/custom-headers: production/langfuse-headers
     cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
   ingressClassName: nginx-internal
