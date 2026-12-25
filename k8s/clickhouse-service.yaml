@@ -42,10 +42,10 @@ spec:
           type: RuntimeDefault
       containers:
         - name: clickhouse
-          # ClickHouse 26.11.29.11 (2026-12-23), a patch of the 26.11 stable line.
+          # ClickHouse 26.11.30.7 (2026-12-24), a patch of the 26.11 stable line.
           # The digest keeps pod restarts from silently changing it;
           # upgrade by changing both the tag and the digest.
-          image: clickhouse/clickhouse-server:26.11.29.11@sha256:b295a48bac96ccc69b798f63ccf16851a8bed1dfefa10039d3629fa2b1922c26
+          image: clickhouse/clickhouse-server:26.11.30.7@sha256:7c470207424a89f1bb8e6177a6b49136dee1ef7c07b7f97df7d32a101b2c0448
           ports:
             - containerPort: 8123
             - containerPort: 9000
